@@ -196,7 +196,7 @@ test('Lesson 06 supports S1-S6 on V2 while keeping S1-S4 on V1', () => {
     assert.match(out2.code, new RegExp(`newmania\\.servoDisable\\(${ch}\\)`));
   }
 
-  const v1Proj = lessonProject('servo_test');
+  const v1Proj = lessonProject('servo_test', FAST4WD_BOARD_ID);
   assert.equal(v1Proj.boardId, FAST4WD_BOARD_ID);
   const w1 = new Blockly.Workspace();
   Blockly.serialization.workspaces.load(v1Proj.workspace, w1);

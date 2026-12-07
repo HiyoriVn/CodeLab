@@ -58,8 +58,8 @@ test('connected nested control blocks regenerate and survive serialization', () 
 
 test('new projects use the tested board while imports retain their board ID', () => {
   const app = readFileSync('src/App.jsx','utf8');
-  assert.match(app, /boardId = FAST4WD_BOARD_ID/);
-  assert.match(app, /defaultRobotDevices\(getBoardProfile\(FAST4WD_BOARD_ID\)\)/);
+  assert.match(app, /boardId = V2_BOARD_ID/);
+  assert.match(app, /defaultRobotDevices\(getBoardProfile\(V2_BOARD_ID\)\)/);
   assert.match(app, /<ProfileToolbar[\s\S]*?boardId=\{boardId\}/);
   assert.match(app, /onBoard=\{switchBoard\}/);
   assert.match(app, /projectBoardId\(content\)/);

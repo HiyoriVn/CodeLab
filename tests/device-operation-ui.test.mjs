@@ -85,22 +85,16 @@ test('real React panels lock each other, modal and repeated clicks; recover afte
     await act(async()=>{button('Biên dịch chương trình').click();button('Biên dịch chương trình').click();});
     assert.equal(compileCalls,1);assert.equal(browser().disabled,true);
     await act(async()=>{compile.resolve(response({buildId:'mock-build',boardId:f.manifest.boardId}));await tick();});
-    const port=document.querySelector('select');
-    await act(async()=>{port.value='MOCK';port.dispatchEvent(new window.Event('change',{bubbles:true}));});
-    confirmation=false;await click(bridge());assert.equal(uploadCalls,0);
-    confirmation=true;
-    await click(bridge());assert.equal(uploadCalls,1);assert.equal(browser().disabled,true);
-    assert.equal(uploadPayloads[0].confirmed,true);assert.equal(uploadPayloads[0].hardwareConfirmed,true);
-    assert.equal(button('Đóng').disabled,true);
-    const cancel=new window.Event('cancel',{cancelable:true});
-    await act(async()=>{document.querySelector('dialog').dispatchEvent(cancel);document.querySelector('dialog').click();});
-    assert.equal(cancel.defaultPrevented,true);assert.ok(document.querySelector('dialog').open);
-    await act(async()=>{upload.resolve(response({}));await tick();});
+    assert.equal(document.querySelector('select'),null);
+    assert.equal(bridge(),undefined);
     assert.equal(browser().disabled,false);
     for(const error of [Object.assign(Error('cancelled'),{name:'NotFoundError'}),Error('USB failed')]){
       await act(async()=>{browser().click();browser().click();});
-      assert.equal(bridge().disabled,true);assert.equal(button('Biên dịch chương trình').disabled,true);
+      assert.equal(button('Biên dịch chương trình').disabled,true);
       assert.equal(button('Đóng').disabled,true);
+      const cancel=new window.Event('cancel',{cancelable:true});
+      await act(async()=>{document.querySelector('dialog').dispatchEvent(cancel);document.querySelector('dialog').click();});
+      assert.equal(cancel.defaultPrevented,true);assert.ok(document.querySelector('dialog').open);
       await act(async()=>{chooser.reject(error);await tick();});
       assert.equal(button('Biên dịch chương trình').disabled,false);assert.equal(button('Đóng').disabled,false);
       assert.equal(browser().disabled,false);
@@ -115,16 +109,9 @@ test('real React panels lock each other, modal and repeated clicks; recover afte
     assert.match(confirmations.at(-1),/Hãy ngắt nguồn động cơ/);
     assert.match(document.querySelector('section[aria-label="Nạp firmware từ trình duyệt"] pre').textContent,/Đã hủy nạp/);
     confirmation=true;
-    // A failed bridge upload also releases the owner and restores the modal.
-    upload=deferred();
-    await click(bridge());assert.equal(uploadCalls,2);
-    await act(async()=>{upload.reject(Error('bridge disconnected'));await tick();});
     assert.equal(button('Đóng').disabled,false);assert.equal(browser().disabled,false);
-    assert.match(document.querySelector('.device-message').textContent,/Không thể nạp chương trình/);
     window.localStorage.setItem('codelab.projects.v1','unchanged-project');
     await act(async()=>{root.render(createElement(Harness,{code:'changed sketch'}));await tick();});
-    assert.equal(bridge().disabled,true);
-    assert.match(document.querySelector('.device-panel').textContent,/chương trình đã thay đổi/);
     assert.equal(window.localStorage.getItem('codelab.projects.v1'),'unchanged-project');
     compile=deferred();await click(button('Biên dịch chương trình'));
     assert.match(document.querySelector('.device-panel').textContent,/Đang biên dịch/);

@@ -30,6 +30,6 @@ int main(){
 `;
  const source=resolve(dir,'v1_startup.cpp'),exe=resolve(dir,process.platform==='win32'?'v1_startup.exe':'v1_startup');
  writeFileSync(source,cpp);
- execFileSync(process.env.CXX||'g++',['-std=c++17','-Wall','-Wextra','-Werror',source,'-o',exe]);
+ execFileSync(process.env.CXX||'g++',['-std=c++17','-Wall','-Wextra','-Werror',...(process.platform==='win32'?['-static']:[]),source,'-o',exe]);
  assert.match(execFileSync(exe,{encoding:'utf8'}),/^PASS:/);
 });
