@@ -14,7 +14,7 @@ function runNative(source) {
   const dir=mkdtempSync(join(tmpdir(),'codelab-generator-'));
   try {
     const cpp=join(dir,'test.cpp'),exe=join(dir,'test.exe');writeFileSync(cpp,source);
-    execFileSync(process.env.CXX||'g++',['-std=c++17','-Wall','-Wextra','-Werror',cpp,'-o',exe]);
+    execFileSync(process.env.CXX||'g++',['-std=c++17','-Wall','-Wextra','-Werror',...(process.platform==='win32'?['-static']:[]),cpp,'-o',exe]);
     execFileSync(exe);
   } finally {rmSync(dir,{recursive:true,force:true});}
 }
