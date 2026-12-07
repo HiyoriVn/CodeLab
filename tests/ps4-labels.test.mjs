@@ -21,7 +21,8 @@ test('PS4 labels, examples and Boolean/Number shapes are student friendly', () =
   assert.deepEqual(button.getField('STATE').getOptions(false), [['Vừa nhấn', 'PRESS'], ['Đang giữ', 'HELD'], ['Vừa thả', 'RELEASE']]);
   assert.equal(text(axis), 'Độ nghiêng cần Trái theo Ngang');
   assert.equal(text(connected), 'Tay cầm PS4 đã kết nối?');
-  for (const block of [connect, button, axis, connected]) assert.match(block.getTooltip(), /Ví dụ/);
+  assert.match(connect.getTooltip(), /PS4 UART.*PS4 I²C.*SDA\/SCL/);
+  for (const block of [button, axis, connected]) assert.match(block.getTooltip(), /Ví dụ/);
   assert.match(axis.getTooltip(), /-100 đến 100/); assert.match(axis.getTooltip(), /ở giữa là 0/);
   assert.deepEqual(button.outputConnection.getCheck(), ['Boolean']);
   assert.deepEqual(connected.outputConnection.getCheck(), ['Boolean']);
