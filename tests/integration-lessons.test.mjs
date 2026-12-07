@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { LESSONS, lessonProject } from '../src/lessons/newmania.js';
+import { FAST4WD_BOARD_ID } from '../src/boards/profiles.js';
 import { generateArduino } from '../src/generators/arduino.js';
 import { designToolbox } from '../src/blocks/newmania.js';
 import { legacyDriveBlocks } from '../src/blocks/beginner-toolbox.js';
@@ -17,7 +18,7 @@ for(const header of ['Arduino.h','Wire.h','esp_chip_info.h','esp_efuse.h','esp_e
   writeFileSync(join(directory,header),'#include "fast4wd-platform.h"\n');
 const sources = new Map();
 for (const lesson of LESSONS) test(lesson.label+' round-trips project, blocks, variables and deterministic C++',()=>{
-  const project=lessonProject(lesson.id),w=new Blockly.Workspace(),restored=new Blockly.Workspace();
+  const project=lessonProject(lesson.id, FAST4WD_BOARD_ID),w=new Blockly.Workspace(),restored=new Blockly.Workspace();
   try {
     Blockly.serialization.workspaces.load(project.workspace,w);
     const snapshot=Blockly.serialization.workspaces.save(w);
